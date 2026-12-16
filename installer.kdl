@@ -1,0 +1,28 @@
+installer {
+    name "dropin"
+    version "0.2.0"
+    id "DevCentr.Dropin"
+    publisher "DevCentr"
+    description "Resident engine and CLI for hot-swappable app control"
+    plugin "nsis"
+    app-kind "cli"
+    exe "dropin.exe"
+    path-mode "shim"
+    shim-scope "user"
+    extras {
+        installDir "$LOCALAPPDATA\\Programs\\DevCentr\\dropin"
+        outFile "dropin-0.2.0-windows-x64-setup.exe"
+        startMenuName ""
+        productCode "{4A19C7E3-2D84-4B11-9F60-8B2E41D03C11}"
+        requestExecutionLevel "user"
+        upgradeCode "{7B20D8F4-3E95-4C22-8A71-9C3F52E14D22}"
+    }
+    files {
+        file "dropin.exe"
+        file "LICENSE"
+        file "README.md"
+    }
+    shims {
+        shim "dropin" target="dropin.exe"
+    }
+}

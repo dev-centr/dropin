@@ -1,0 +1,22 @@
+command "dropin" {
+    summary "Resident engine and CLI for driving an app session from outside its window"
+    description "One-shot CLI appends requests to a memory-mapped ring consumed by the resident engine and updates tasks.sdl atomically. Prefer dropin --json + skills/dropin/SKILL.md over legacy dropin mcp."
+    homepage "https://docs.devcentr.org/platforms/specifications/components/dropin/"
+    docs "https://docs.devcentr.org/platforms/specifications/components/dropin/"
+    issues "https://github.com/dev-centr/dropin/issues"
+
+    section "tasks" {
+        summary "Read and write session tasks.sdl"
+        content "Tasks live in sessions/<session>/tasks.sdl. write updates the file atomically and notifies the resident engine."
+        example "Show tasks path as JSON" "dropin --session devcentr tasks path --json"
+        example "Read tasks.sdl as JSON" "dropin --session devcentr tasks read --json"
+        example "Write tasks.sdl" "dropin --session devcentr tasks write tasks.sdl --json"
+    }
+
+    section "engine" {
+        summary "Engine lifecycle and hot-swap"
+        content "Start the resident engine, reload plugins, or hand off to a newer dropin binary."
+        example "Ping engine" "dropin --session devcentr call ping --json"
+        example "Check engine status" "dropin --session devcentr call status --json"
+    }
+}

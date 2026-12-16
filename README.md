@@ -9,7 +9,7 @@
   <h3 align="center">dropin</h3>
 
   <p align="center">
-    Resident engine, CLI, and MCP for driving an app from outside its window.
+    Resident engine and CLI for driving an app from outside its window (legacy MCP available for shell-less hosts).
     <br />
     <a href="https://docs.devcentr.org/platforms/specifications/components/dropin/"><strong>Explore the docs »</strong></a>
     <br />
@@ -94,9 +94,11 @@ The default session is `devcentr` so the DevCentr window and this tool meet. Ove
 
 <p align="right"><a href="#readme-top">back to top</a></p>
 
-## MCP
+## Legacy MCP (deprecated for local harnesses)
 
 <a id="mcp"></a>
+
+For local coding harnesses with shell access, prefer `dropin --json` + [`skills/dropin/SKILL.md`](skills/dropin/SKILL.md) over spawning a persistent MCP server. The stdio `mcp` subcommand remains available only for shell-less hosts:
 
 ```json
 {

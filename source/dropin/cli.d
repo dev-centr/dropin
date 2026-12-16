@@ -34,7 +34,7 @@ int main(string[] args)
             session = args[++i];
         else if (arg == "--version")
         {
-            writeln("dropin 0.1.0");
+            writeln("dropin 0.2.0");
             return 0;
         }
         else if (arg == "--help" || arg == "-h")
@@ -65,7 +65,10 @@ int main(string[] args)
     if (command == "engine")
         return runEngine(session, asJson);
     if (command == "mcp")
+    {
+        stderr.writeln("dropin: `dropin mcp` is deprecated for local harnesses; use `dropin --json` CLI + skills/dropin/SKILL.md.");
         return runMcp(session);
+    }
     if (command == "reset")
         return reset(session, asJson);
     if (command == "tasks")
@@ -288,9 +291,9 @@ private int fail(bool asJson, string message, int code, string logFile)
 private void help()
 {
     stderr.writeln(
-        "dropin 0.1.0\n"
-        ~ "Resident engine, CLI, and MCP. The engine is the core. Each CLI or MCP\n"
-        ~ "process only appends a request. A new engine binary takes over the same\n"
+        "dropin 0.2.0\n"
+        ~ "Resident engine and CLI. The engine is the core. Each CLI process\n"
+        ~ "only appends a request. A new engine binary takes over the same\n"
         ~ "session file without replacing the running executable in place.\n"
         ~ "\n"
         ~ "  dropin --session devcentr engine\n"
@@ -301,10 +304,10 @@ private void help()
         ~ "  dropin --session devcentr tasks path\n"
         ~ "  dropin --session devcentr handoff C:\\path\\to\\new-dropin.exe\n"
         ~ "  dropin --session devcentr plugin reload C:\\path\\to\\plugin.dll\n"
-        ~ "  dropin --session devcentr mcp\n"
         ~ "  dropin --session devcentr reset\n"
         ~ "\n"
         ~ "Flags: --json  --verbose  --no-spawn  --session NAME  --version\n"
         ~ "Call names: ping, status, shutdown, tasks-put, tasks-get, notify, reload, handoff\n"
-        ~ "Task lists are SDL files. The DevCentr window reloads sessions/devcentr/tasks.sdl.");
+        ~ "Task lists are SDL files. The DevCentr window reloads sessions/devcentr/tasks.sdl.\n"
+        ~ "Deprecated: `dropin mcp` stays for shell-less hosts; prefer `dropin --json`.");
 }

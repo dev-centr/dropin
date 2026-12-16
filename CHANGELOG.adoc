@@ -1,5 +1,12 @@
 = Changelog
 
+== 0.2.0 (2026-12-16)
+
+=== CLI + Skill primary surface & Ibex installer
+
+* Deprecated `dropin mcp` for shell-capable local harnesses (now emits a concise stderr deprecation hint pointing to `dropin --json` + `skills/dropin/SKILL.md`, while preserving stdio MCP compatibility).
+* Added `skills/dropin/SKILL.md`, `help.sdl`, and Ibex `installer.kdl` (`DevCentr.Dropin`, version `0.2.0`).
+
 == 2026-11-10
 
 === Resident engine, CLI, and MCP
