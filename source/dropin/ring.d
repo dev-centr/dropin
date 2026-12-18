@@ -195,7 +195,7 @@ unittest
         rmdirRecurse(dir);
     }
     auto path = buildPath(dir, "ring.bin");
-    auto tasks = buildPath(dir, "tasks.sdl");
+    auto tasks = buildPath(dir, "tasks.kdl");
     assert(ring.open(path, tasks) == DropinError.ok);
     assert(ring.steal(11));
     assert(ring.steal(22));

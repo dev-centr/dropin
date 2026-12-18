@@ -2,7 +2,7 @@
 name: dropin
 description: >-
   Use when driving DevCentr's resident engine, hot-swapping plugins or binaries,
-  or reading and writing session tasks.sdl files via `dropin`.
+  or reading and writing session tasks.kdl files via `dropin`.
 ---
 
 # dropin CLI
@@ -12,10 +12,10 @@ Drive `dropin` via its one-shot `--json` CLI commands instead of registering `dr
 ## Commands
 
 ```powershell
-# Inspect or update DevCentr session tasks.sdl atomically
+# Inspect or update DevCentr session tasks.kdl atomically
 dropin --session devcentr tasks path --json
 dropin --session devcentr tasks read --json
-dropin --session devcentr tasks write tasks.sdl --json
+dropin --session devcentr tasks write tasks.kdl --json
 
 # Check engine status or call an opcode
 dropin --session devcentr call ping --json

@@ -1,7 +1,7 @@
 module dropin.mcp;
 
 import dropin.client : callSession, defaultBudget, opcodeByName;
-import dropin.session : tasksPath;
+import dropin.session : resolveTasksPath, tasksPath;
 import dropin.tasksfile : writeFileAtomic;
 import std.conv : to;
 import std.file : exists, readText;
@@ -105,7 +105,7 @@ private bool tool(string session, string name, JSONValue args, out string text, 
 {
     if (name == "dropin_tasks_read")
     {
-        auto path = tasksPath(session);
+        auto path = resolveTasksPath(session);
         text = exists(path) ? readText(path) : "tasks {\n}\n";
         return true;
     }
@@ -234,8 +234,8 @@ private void writeFrame(string body)
 private immutable toolsJson = `{
   "tools": [
     {"name":"dropin_status","description":"Show the resident engine status. Starts the engine if it is not running.","inputSchema":{"type":"object","properties":{}}},
-    {"name":"dropin_tasks_read","description":"Read the session task list SDL file.","inputSchema":{"type":"object","properties":{}}},
-    {"name":"dropin_tasks_write","description":"Replace the session task list SDL file. The desktop UI reloads it when the file changes.","inputSchema":{"type":"object","properties":{"content":{"type":"string","description":"Full tasks { } SDL document"}},"required":["content"]}},
+    {"name":"dropin_tasks_read","description":"Read the session task list KDL file (falling back to legacy .sdl).","inputSchema":{"type":"object","properties":{}}},
+    {"name":"dropin_tasks_write","description":"Replace the session task list KDL file. The desktop UI reloads it when the file changes.","inputSchema":{"type":"object","properties":{"content":{"type":"string","description":"Full tasks { } KDL document"}},"required":["content"]}},
     {"name":"dropin_call","description":"Send one opcode to the resident engine.","inputSchema":{"type":"object","properties":{"op":{"type":"string"},"body":{"type":"string"}},"required":["op"]}},
     {"name":"dropin_plugin_reload","description":"Load a replacement plugin DLL or shared library into the resident engine.","inputSchema":{"type":"object","properties":{"path":{"type":"string"}},"required":["path"]}},
     {"name":"dropin_shutdown","description":"Ask the resident engine to finish the current request and exit.","inputSchema":{"type":"object","properties":{}}}

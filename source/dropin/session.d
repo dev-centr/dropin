@@ -2,7 +2,7 @@ module dropin.session;
 
 import std.path : buildPath;
 import std.process : environment;
-import std.file : mkdirRecurse;
+import std.file : exists, mkdirRecurse;
 
 string dropinHome()
 {
@@ -47,7 +47,24 @@ string ringPath(string session)
 
 string tasksPath(string session)
 {
+    return buildPath(sessionDir(session), "tasks.kdl");
+}
+
+string legacyTasksPath(string session)
+{
     return buildPath(sessionDir(session), "tasks.sdl");
+}
+
+/// Prefer tasks.kdl; fall back to existing tasks.sdl for compatibility.
+string resolveTasksPath(string session)
+{
+    auto kdl = tasksPath(session);
+    if (exists(kdl))
+        return kdl;
+    auto sdl = legacyTasksPath(session);
+    if (exists(sdl))
+        return sdl;
+    return kdl;
 }
 
 string logPath(string session)

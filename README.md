@@ -41,7 +41,7 @@
 
 `dropin` is the control process other programs can share. A CLI or an MCP client only appends a request. One resident engine consumes the queue. A newer build of that engine can take the same session while the old process finishes the request it already started.
 
-Task lists are a separate file, `tasks.sdl`. A window watches that file and redraws when it changes. DevCentr's **Tasks** page is the first watcher. The same session can be used from another product without linking its UI into this repository.
+Task lists are a separate file, `tasks.kdl` (with legacy `tasks.sdl` read fallback). A window watches that file and redraws when it changes. DevCentr's **Tasks** page is the first watcher. The same session can be used from another product without linking its UI into this repository.
 
 The ring protocol, plugin ABI, and handoff rules are in [`docs/spec.adoc`](docs/spec.adoc).
 
@@ -84,7 +84,7 @@ The executable is `dropin`. A later DUB release will be the install path. This t
 ```shell
 dropin --session devcentr engine
 dropin --session devcentr call ping
-dropin --session devcentr tasks write tasks.sdl
+dropin --session devcentr tasks write tasks.kdl
 dropin --session devcentr handoff C:\path\to\new-dropin.exe
 ```
 
@@ -119,7 +119,7 @@ Tools: `dropin_status`, `dropin_tasks_read`, `dropin_tasks_write`, `dropin_call`
 
 <a id="memory"></a>
 
-The ring is raw bytes. Callers may use the default GC, [tgc](https://code.dlang.org/packages/tgc), or `@nogc`. Do not put D pointers in the map. A plugin is its own shared library and may pick a different collector than the engine. State that must survive a reload belongs in `tasks.sdl` or the ring.
+The ring is raw bytes. Callers may use the default GC, [tgc](https://code.dlang.org/packages/tgc), or `@nogc`. Do not put D pointers in the map. A plugin is its own shared library and may pick a different collector than the engine. State that must survive a reload belongs in `tasks.kdl` or the ring.
 
 D has no maintained resident hot-swap engine to reuse. `reloaded` restarts a process. `conduit` is POSIX-only shared memory. The unfinished `std.ipc` proposal never landed. This tree is the small host those sketches describe, with Windows included and the collector left to the plugin.
 

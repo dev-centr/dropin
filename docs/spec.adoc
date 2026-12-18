@@ -41,7 +41,7 @@ The plugin is a separate image. It can link tgc, the default GC, or no GC. The h
 
 == Task file
 
-`tasks.sdl` beside the ring is the document clients and windows share. The writer replaces it by writing a temporary file and renaming it over the destination. The SDL shape is the `tasks { task "id" { ... } }` document described in the DevCentr drop-in spec.
+`tasks.kdl` beside the ring is the document clients and windows share (legacy `tasks.sdl` is read as a fallback). The writer replaces it by writing a temporary file and renaming it over the destination. The KDL shape is the `tasks { task "id" { ... } }` document described in the DevCentr drop-in spec.
 
 == What D already had
 

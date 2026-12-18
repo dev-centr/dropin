@@ -6,7 +6,7 @@ import dropin.engine : serve;
 import dropin.os : processAlive;
 import dropin.protocol;
 import dropin.ring : Ring;
-import dropin.session : logPath, pluginDir, ringPath, sanitizeSession, tasksPath;
+import dropin.session : logPath, pluginDir, resolveTasksPath, ringPath, sanitizeSession, tasksPath;
 import dropin.mcp : runMcp;
 import dropin.tasksfile : writeFileAtomic;
 import std.file : exists, read, readText, remove;
@@ -118,6 +118,7 @@ private int runEngine(string session, bool asJson)
 private int tasksCommand(string session, string[] args, bool asJson, bool verbose, bool spawn)
 {
     auto path = tasksPath(session);
+    auto readPath = resolveTasksPath(session);
     auto logFile = logPath(session);
     if (args.length == 0)
         return fail(asJson, "usage: dropin tasks write <file> | read | path", DropinError.usage, logFile);
@@ -125,22 +126,22 @@ private int tasksCommand(string session, string[] args, bool asJson, bool verbos
     {
         if (asJson)
         {
-            JSONValue obj = ["ok": JSONValue(true), "tasks": JSONValue(path), "log": JSONValue(logFile)];
+            JSONValue obj = ["ok": JSONValue(true), "tasks": JSONValue(readPath), "log": JSONValue(logFile)];
             writeln(obj.toString());
         }
         else
         {
-            writeln(path);
+            writeln(readPath);
             writeln(logFile);
         }
         return 0;
     }
     if (args[0] == "read")
     {
-        auto text = exists(path) ? readText(path) : "tasks {\n}\n";
+        auto text = exists(readPath) ? readText(readPath) : "tasks {\n}\n";
         if (asJson)
         {
-            JSONValue obj = ["ok": JSONValue(true), "tasks": JSONValue(path), "content": JSONValue(text), "log": JSONValue(logFile)];
+            JSONValue obj = ["ok": JSONValue(true), "tasks": JSONValue(readPath), "content": JSONValue(text), "log": JSONValue(logFile)];
             writeln(obj.toString());
         }
         else
@@ -299,7 +300,7 @@ private void help()
         ~ "  dropin --session devcentr engine\n"
         ~ "  dropin --session devcentr call ping\n"
         ~ "  dropin --session devcentr call status\n"
-        ~ "  dropin --session devcentr tasks write tasks.sdl\n"
+        ~ "  dropin --session devcentr tasks write tasks.kdl\n"
         ~ "  dropin --session devcentr tasks read\n"
         ~ "  dropin --session devcentr tasks path\n"
         ~ "  dropin --session devcentr handoff C:\\path\\to\\new-dropin.exe\n"
@@ -308,6 +309,6 @@ private void help()
         ~ "\n"
         ~ "Flags: --json  --verbose  --no-spawn  --session NAME  --version\n"
         ~ "Call names: ping, status, shutdown, tasks-put, tasks-get, notify, reload, handoff\n"
-        ~ "Task lists are SDL files. The DevCentr window reloads sessions/devcentr/tasks.sdl.\n"
+        ~ "Task lists are KDL files (with .sdl read fallback). The DevCentr window reloads sessions/devcentr/tasks.kdl.\n"
         ~ "Deprecated: `dropin mcp` stays for shell-less hosts; prefer `dropin --json`.");
 }

@@ -36,7 +36,7 @@ string quoteSdl(string s)
     return o.idup;
 }
 
-string writeTasksSdl(const(TaskItem)[] tasks)
+string writeTasksKdl(const(TaskItem)[] tasks)
 {
     auto o = "tasks {\n";
     foreach (task; tasks)
@@ -51,6 +51,8 @@ string writeTasksSdl(const(TaskItem)[] tasks)
     o ~= "}\n";
     return o;
 }
+
+alias writeTasksSdl = writeTasksKdl;
 
 bool writeFileAtomic(string path, const(void)[] data)
 {
@@ -81,7 +83,7 @@ bool writeFileAtomic(string path, const(void)[] data)
     }
 }
 
-TaskItem[] parseTasksSdl(string text)
+TaskItem[] parseTasksKdl(string text)
 {
     TaskItem[] items;
     TaskItem current;
@@ -117,6 +119,8 @@ TaskItem[] parseTasksSdl(string text)
     }
     return items;
 }
+
+alias parseTasksSdl = parseTasksKdl;
 
 private string afterWord(string line, string word)
 {

@@ -8,6 +8,7 @@ import dropin.protocol;
 import dropin.ring : Ring;
 import dropin.session : logPath;
 import dropin.tasksfile : writeFileAtomic;
+import std.algorithm : endsWith;
 import std.conv : to;
 import std.file : exists, read;
 import std.process : Config, spawnProcess;
@@ -130,15 +131,22 @@ private void dispatch(Ring* ring, Plugin* plugin, string session, string tasksFi
         put(resp, respLen, status, "wrote " ~ to!string(req.length), DropinError.ok);
         return;
     case Opcode.tasksGet:
-        if (!exists(tasksFile))
+        auto readPath = tasksFile;
+        if (!exists(readPath) && readPath.endsWith(".kdl"))
+        {
+            auto legacy = readPath[0 .. $ - 4] ~ ".sdl";
+            if (exists(legacy))
+                readPath = legacy;
+        }
+        if (!exists(readPath))
         {
             put(resp, respLen, status, "", DropinError.ok);
             return;
         }
-        auto data = cast(const(ubyte)[]) read(tasksFile);
+        auto data = cast(const(ubyte)[]) read(readPath);
         if (data.length > dropinPayload)
         {
-            put(resp, respLen, status, tasksFile, DropinError.tooBig);
+            put(resp, respLen, status, readPath, DropinError.tooBig);
             return;
         }
         putBytes(resp, respLen, status, data, DropinError.ok);
@@ -223,7 +231,7 @@ unittest
 
     auto session = "unit";
     auto ringFile = buildPath(dir, "sessions", session, "ring.bin");
-    auto tasks = buildPath(dir, "sessions", session, "tasks.sdl");
+    auto tasks = buildPath(dir, "sessions", session, "tasks.kdl");
     mkdirRecurse(buildPath(dir, "sessions", session));
     Ring ring;
     assert(ring.open(ringFile, tasks) == DropinError.ok);
