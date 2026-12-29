@@ -4,6 +4,7 @@ command "dropin" {
     homepage "https://docs.devcentr.org/platforms/specifications/components/dropin/"
     docs "https://docs.devcentr.org/platforms/specifications/components/dropin/"
     issues "https://github.com/dev-centr/dropin/issues"
+    background "#120E18"
     topic "tasks" {
         summary "Read and write session tasks.kdl"
         content "Tasks live in sessions/<session>/tasks.kdl (falling back to legacy tasks.sdl on read). write updates tasks.kdl atomically and notifies the resident engine."
