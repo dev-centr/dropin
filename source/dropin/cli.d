@@ -13,8 +13,24 @@ import std.file : exists, read, readText, remove;
 import std.json : JSONValue;
 import std.process : environment;
 import std.stdio : stderr, stdin, stdout, writeln;
+import dui.cli_launch : CliLaunchSpec;
+import dui.window.cli_launch_window : runCliWithLaunchWindow, runServiceWithLaunchWindow;
+import tgc.gcobj;
 
 int main(string[] args)
+{
+    CliLaunchSpec spec;
+    spec.toolName = "Dropin";
+    bool serving = false;
+    foreach (arg; args[1 .. $])
+        if (arg == "engine" || arg == "mcp")
+            serving = true;
+    if (serving)
+        return runServiceWithLaunchWindow(spec, () => runDropinCli(args));
+    return runCliWithLaunchWindow(spec, () => runDropinCli(args));
+}
+
+int runDropinCli(string[] args)
 {
     bool asJson;
     bool verbose;
@@ -34,7 +50,7 @@ int main(string[] args)
             session = args[++i];
         else if (arg == "--version")
         {
-            writeln("dropin 0.2.0");
+            writeln("dropin 0.2.1");
             return 0;
         }
         else if (arg == "--help" || arg == "-h")

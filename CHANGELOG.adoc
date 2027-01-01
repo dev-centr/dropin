@@ -1,5 +1,12 @@
 = Changelog
 
+== 0.2.1 (2027-01-01)
+
+=== File-manager launch notice
+
+* Starting the command from a file manager shows a notice window with the command output.
+* `engine` keeps running after the notice is closed.
+
 == 0.2.0 (2026-12-16)
 
 === CLI + Skill primary surface & Ibex installer

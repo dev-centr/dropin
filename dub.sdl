@@ -13,6 +13,10 @@ importPaths "source"
 excludedSourceFiles "source/dropin/testmain.d"
 defaultConfiguration "cli"
 
+dependency "dui" repository="git+https://github.com/dlang-supplemental/dui.git" version="3a370b96fc0f7df60845996867a970c4ac76bb1a"
+dependency "tgc" version="~>0.2.0"
+versions "Tgc_default"
+
 configuration "cli" {
     targetType "executable"
     targetName "dropin"
