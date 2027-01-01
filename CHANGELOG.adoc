@@ -1,5 +1,12 @@
 = Changelog
 
+== 2027-01-01
+
+=== Depend on DUI 0.8.20
+
+* Bumped the DUI pin to `0.8.20` so app borders stay untinted by default.
+
+
 == 0.2.1 (2027-01-01)
 
 === Quieter action buttons
